@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Palet "slate hangat" + aksen teal/amber. Nilai berganti per mode lewat variabel CSS. */
+:root {
+  --bg: #f2efea;
+  --sidebar: #e8e3dc;
+  --panel: #f8f6f2;
+  --elev: #ffffff;
+  --line: #d9d2c7;
+  --fg: #221f1b;
+  --muted: #6d655b;
+  --teal: #0d7f80;
+  --teal-soft: #d3ecea;
+  --amber: #b86e00;
+  --amber-soft: #f6e5c6;
+  --danger: #c0392b;
+  --row-hover: #ebe6de;
+  --row-selected: #dcefec;
+}
+
+.dark {
+  --bg: #1b1a18;
+  --sidebar: #151413;
+  --panel: #211f1d;
+  --elev: #2a2825;
+  --line: #37332f;
+  --fg: #ede8e1;
+  --muted: #a49b90;
+  --teal: #2fc9b6;
+  --teal-soft: #173a37;
+  --amber: #f4b740;
+  --amber-soft: #3d2f15;
+  --danger: #f2705f;
+  --row-hover: #282623;
+  --row-selected: #1c3532;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-panel: var(--panel);
+  --color-elev: var(--elev);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-danger: var(--danger);
+  --color-row-hover: var(--row-hover);
+  --color-row-selected: var(--row-selected);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --radius-md: 0.5rem;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.04);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}

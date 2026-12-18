@@ -1,0 +1,50 @@
+// Skema metadata Bucket Storage.
+// File asli disimpan di Supabase Storage; tabel ini hanya menyimpan metadata.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") // pooler (6543) untuk runtime Vercel
+  directUrl = env("DIRECT_URL")   // koneksi langsung (5432) untuk migrasi
+}
+
+model Bucket {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(63)
+  description String   @default("")
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  folders     Folder[]
+  files       File[]
+
+  @@unique([name])
+}
+
+model Folder {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @db.VarChar(63)
+  bucketId  String   @db.Uuid
+  bucket    Bucket   @relation(fields: [bucketId], references: [id], onDelete: Cascade)
+  files     File[]
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([bucketId, name])
+}
+
+model File {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String
+  type        String   @db.VarChar(10) // ekstensi: pdf | docx | xlsx | jpg
+  size        Int
+  storagePath String   @unique
+  bucketId    String   @db.Uuid
+  bucket      Bucket   @relation(fields: [bucketId], references: [id], onDelete: Cascade)
+  folderId    String?  @db.Uuid
+  folder      Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([name])
+  @@index([bucketId, folderId, createdAt])
+}
