@@ -1,0 +1,17 @@
+services:
+  bucket-storage:
+    build: .
+    container_name: bucket-storage
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-25}
+      DATA_DIR: /data
+    volumes:
+      - bucket-data:/data
+
+volumes:
+  bucket-data:
